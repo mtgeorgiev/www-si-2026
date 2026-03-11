@@ -1,0 +1,48 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Хоум пейдж</title>
+    <link href="./style.css" rel="stylesheet" />
+</head>
+<body>
+    <form method="post" action="./home.html" id="my-form">
+        <input type="text" name="search" placeholder="Въведи текст" autofocus class="text-inputs" />
+        <input type="email" name="another" placeholder="Въведи втори текст" class="text-inputs one-line-inputs"/>
+        <textarea name="text" placeholder="Въведи текст в текстовото поле"></textarea>
+
+        <label> <input type="checkbox" name="ch" value="M"> Male   </label>
+        <label> <input type="checkbox" name="ch" value="F"> Female </label>
+        <input type="checkbox" name="ch" value="O" id="other-gender"> <label for="other-gender">Other</label>
+
+        <select name="status">
+            <optgroup label="Успешни">
+                <option value="pending">PENDING</option>
+                <option value="completed">COMPLETED</option>
+            </optgroup>
+            <optgroup label="Неуспешни">
+                <option value="failed">FAILED</option>
+                <option value="canceled">CANCELED</option>
+            </optgroup>
+        </select>
+
+        <misho>Това си е моят таг</misho>
+
+        <input type="submit" value="Търси" />
+    </form>
+
+    <form id="login-form">
+        <input type="text" name="username" placeholder="Потребителско име" class="text-inputs" />
+        <input type="password" name="password" placeholder="Парола" class="text-inputs one-line-inputs"/>
+        <input type="submit" value="Вход" />
+    </form>
+
+    <div id="container">
+        <div class="box">Бокс 1</div>
+        <div class="box">Бокс 2</div>
+        <div class="box">Бокс 3</div>
+        <div class="box">Бокс 4</div>
+        <div class="box">Бокс 5</div>
+        <div class="box">Бокс 6</div>
+    </div>
+</body>
+</html>

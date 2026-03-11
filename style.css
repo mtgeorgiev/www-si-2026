@@ -1,0 +1,29 @@
+
+misho {
+    color: #a3c0ef;
+}
+
+.text-inputs {
+    border: 1px solid #a3c0ef;
+    padding: 5px;
+    border-radius: 5px;
+}
+
+
+misho:hover {
+    color: #ebdce2;
+    background-color: #a3c0ef;
+}
+
+#container .box:nth-child(2n+1) {
+    background-color: #a3c0ef;
+}
+
+#container .box:nth-child(2n) {
+    background-color: #e2e6eb;
+}
+
+#container .box:hover {
+    background-color: #ebdce2;
+    cursor: pointer;
+}
