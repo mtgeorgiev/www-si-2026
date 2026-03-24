@@ -27,3 +27,8 @@ misho:hover {
     background-color: #ebdce2;
     cursor: pointer;
 }
+
+#container .box {
+    font-size: 20px;
+    color: #0023ffad;
+}
