@@ -3,7 +3,7 @@
     <meta charset="UTF-8">
     <title>Хоум пейдж</title>
     <link href="./style.css" rel="stylesheet" />
-    <script src="./script.js"></script>
+    <script src="./script.js" defer></script>
 </head>
 <body>
     <form method="post" action="./home.html" id="my-form">
@@ -34,7 +34,8 @@
     <form id="login-form">
         <input type="text" name="username" placeholder="Потребителско име" class="text-inputs" />
         <input type="password" name="password" placeholder="Парола" class="text-inputs one-line-inputs"/>
-        <input type="submit" value="Вход" />
+        <input type="submit" value="Вход" id="login-submit"/>
+        <span id="login-name"></span>
     </form>
 
     <div id="container">

@@ -23,3 +23,16 @@ myElement.appendChild(linkContainer);
 
 // delete
 // myElement.removeChild(linkContainer);
+
+
+document.getElementById('login-form').addEventListener('submit', event => {
+    event.preventDefault();
+
+    fetch('./data.php')
+        .then(response => response.text())
+        .then(name => {
+            // let nameElement = document.createTextNode(name);
+            document.getElementById('login-name').textContent = name;
+            // event.target.parentElement.appendChild(nameElement);
+        });
+});
