@@ -26,13 +26,14 @@ myElement.appendChild(linkContainer);
 
 
 document.getElementById('login-form').addEventListener('submit', event => {
+
     event.preventDefault();
 
     fetch('./data.php')
-        .then(response => response.text())
-        .then(name => {
+        .then(response => response.json())
+        .then(user => {
             // let nameElement = document.createTextNode(name);
-            document.getElementById('login-name').textContent = name;
+            document.getElementById('login-name').textContent = `${user.firstName} ${user.lastName}`;
             // event.target.parentElement.appendChild(nameElement);
         });
 });

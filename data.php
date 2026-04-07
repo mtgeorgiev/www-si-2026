@@ -1,8 +1,13 @@
 <?php
 
-$firstName = 'Todor';
+require_once "bootstrap.php";
 
-$lastName = 'Ivanov';
+$firstName = 'Тодор';
 
-echo $firstName . ' ' . $lastName;
+$lastName = 'Иванов';
 
+$user = new \models\User($firstName, $lastName);
+
+// echo \libs\User::getFullUsername($user);
+
+echo json_encode($user, JSON_UNESCAPED_UNICODE);
