@@ -2,17 +2,32 @@
 
 require_once "bootstrap.php";
 
-$testArray = [1, 2, "три", 4, 5];
 
-// var_dump($testArray, $firstName, $lastName);
+$connection = (new \libs\Db())->getConnection();
 
-$user = new User($firstName, $lastName);
-echo $user->getFullName();
+$insertSql = "INSERT INTO users (email, first_name, last_name) VALUES (:email, :first_name, :last_name)";
+$insertStatment = $connection->prepare($insertSql);
 
+// try {
+//     $insertStatment->execute([
+//         'email' => 'peteto_macka@gmail.com',
+//         'first_name' => 'Петранка',
+//         'last_name' => 'Шибилева',
+//     ]);
 
-$zero = 0;
-try {
-    echo 4 / $zero;
-} catch (DivisionByZeroError $e) {
-    echo "Cannot divide by zero!";
-}
+    
+//     $lastInsertId = $connection->lastInsertId();
+//     echo "Last inserted ID: " . $lastInsertId;
+
+// } catch (\PDOException $e) {
+//     echo "Error while trying to add new user "
+// }
+
+$insertStatment->execute([
+    'email' => 'peteto_macka@gmail.com',
+    'first_name' => 'Петранка',
+    'last_name' => 'Шибилева',
+]);
+
+$lastInsertId = $connection->lastInsertId();
+echo "Last inserted ID: " . $lastInsertId;
