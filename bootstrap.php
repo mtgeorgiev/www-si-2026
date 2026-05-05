@@ -33,8 +33,14 @@ set_exception_handler(function (Throwable $e) {
         echo "Database error";
         return;
     }
-    if ($e instanceof \libs\UserFriendlyException) {
+    if ($e instanceof \exceptions\UserFriendlyException) {
         echo $e->getUserMessage();
+        return;
+    }
+
+    if ($e instanceof \exceptions\MethodNotAllowedException) {
+        http_response_code($e->getCode());
+        echo json_encode(['error' => $e->getMessage()]);
         return;
     }
 

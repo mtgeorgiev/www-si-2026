@@ -26,17 +26,18 @@
             </optgroup>
         </select>
 
-        <misho>Това си е моят таг</misho>
+        <misho></misho>
 
         <input type="submit" value="Търси" />
     </form>
 
-    <form id="login-form">
+    <form id="login-form" class="session-control">
         <input type="text" name="username" placeholder="Потребителско име" class="text-inputs" />
         <input type="password" name="password" placeholder="Парола" class="text-inputs one-line-inputs"/>
         <input type="submit" value="Вход" id="login-submit"/>
         <span id="login-name"></span>
     </form>
+    <button id="logout-button" class="session-control">Изход</button>
 
     <div id="container">
         <div class="box">Бокс 1</div>

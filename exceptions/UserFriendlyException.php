@@ -1,6 +1,6 @@
 <?php
 
-namespace libs;
+namespace exceptions;
 
 class UserFriendlyException extends \Exception
 {
