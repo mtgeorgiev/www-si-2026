@@ -1,6 +1,7 @@
 <?php
 
 use exceptions\MethodNotAllowedException;
+use models\Session;
 
 # use libs\User as User;
 # use models\User as UserModel;
@@ -14,11 +15,7 @@ $response = [];
 switch ($_SERVER['REQUEST_METHOD']) {
     case 'GET': // check login status
 
-        if (isset($_SESSION['user_id'])) {
-            $response['logged_in'] = true;
-        } else {
-            $response['logged_in'] = false;
-        }
+        $response['logged_in'] = Session::isLoggedIn();
 
         break;
     case 'POST': // log in
@@ -26,15 +23,26 @@ switch ($_SERVER['REQUEST_METHOD']) {
         $password = $_POST['password'] ?? '';
 
         // check if email and password are correct
-        $userId = 1;
-        $_SESSION['user_id'] = $userId;
+        $connection = (new \libs\Db())->getConnection();
+        $selectStatement = $connection->prepare("SELECT * FROM users WHERE email = ?");
+        $selectStatement->execute([$email]);
+        $userData = $selectStatement->fetch();
+        $user = \models\User::fromDbData($userData);
 
-        $response['success'] = true;
-        $response['username'] = "Тодор"; // TODO: get username from database
+        if (!$user || !password_verify($password, $user->getPassword())) {
+            $response['success'] = false;
+            $response['message'] = "Невалиден имейл или парола.";
+        } else {
+            $userId = $userData['id'];
+            Session::storeUserInSession($userId);
 
+            $response['success'] = true;
+            $response['username'] = $user->getFullName(); // TODO: get username from database
+        }
         break;
     case 'DELETE': // log out
 
+        Session::closeSession();
         session_destroy();
         $response['success'] = true;
         

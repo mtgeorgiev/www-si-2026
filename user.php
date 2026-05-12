@@ -1,18 +1,37 @@
 <?php
 
+use exceptions\MethodNotAllowedException;
+use \libs\UserController;
+
+session_start();
+
 require_once "bootstrap.php";
 
-$userId = $_GET['id'];
+$response = null;
 
-$connection = (new \libs\Db())->getConnection();
-$selectStatement = $connection->prepare("SELECT * FROM users WHERE id = ?");
-$selectStatement->execute([$userId]);
-$userData = $selectStatement->fetch();
+switch ($_SERVER['REQUEST_METHOD']) {
+    case 'GET': // get user data
+        if (isset($_GET['id'])) {
+            if ($_GET['id'] == 'me') {
+                $response = UserController::getCurrentUser();
+            } else {
+                $response = UserController::getUserById($_GET['id']);
+            }
+        } else {
+            $response = UserController::getAllUsers();
+        }
 
+        break;
+    case 'POST': // register a new user
+        $success = UserController::registerNewUser($_POST['email'], $_POST['firstName'], $_POST['lastName'], $_POST['password']);
+        $response = ['success' => $success];
+        break;
+    case 'PUT': // update user data
+        break;
+    case 'DELETE': // delete user account
+        break;
+    default:
+        throw new MethodNotAllowedException();
+}
 
-$user = $userData ? \models\User::fromDbData($userData)
-                  : null;
-
-// echo \libs\User::getFullUsername($user);
-
-echo json_encode($user, JSON_UNESCAPED_UNICODE);
+echo json_encode($response, JSON_UNESCAPED_UNICODE);

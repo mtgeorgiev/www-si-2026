@@ -31,13 +31,21 @@
         <input type="submit" value="Търси" />
     </form>
 
-    <form id="login-form" class="session-control">
-        <input type="text" name="username" placeholder="Потребителско име" class="text-inputs" />
+    <form id="login-form" class="session-control not-logged-in">
+        <input type="email" name="email" placeholder="Имейл" class="text-inputs" />
         <input type="password" name="password" placeholder="Парола" class="text-inputs one-line-inputs"/>
         <input type="submit" value="Вход" id="login-submit"/>
         <span id="login-name"></span>
     </form>
-    <button id="logout-button" class="session-control">Изход</button>
+    <button id="logout-button" class="session-control logged-in">Изход</button>
+
+    <form id="register-form" class="session-control not-logged-in">
+        <input type="email" name="email" placeholder="Имейл" class="text-inputs" />
+        <input type="text" name="firstName" placeholder="Име" class="text-inputs one-line-inputs"/>
+        <input type="text" name="lastName" placeholder="Фамилия" class="text-inputs one-line-inputs"/>
+        <input type="password" name="password" placeholder="Парола" class="text-inputs one-line-inputs"/>
+        <input type="submit" value="Регистрация" id="register-submit"/>
+    </form>
 
     <div id="container">
         <div class="box">Бокс 1</div>

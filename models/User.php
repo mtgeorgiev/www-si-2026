@@ -7,11 +7,13 @@ class User implements \JsonSerializable {
     private $email;
     private $firstName;
     private $lastName;
+    private $password;
 
-    public function __construct(string $email, string $firstName, string $lastName) {
+    public function __construct(string $email, string $firstName, string $lastName, string $password = null) {
         $this->email = $email;
         $this->firstName = $firstName;
         $this->lastName = $lastName;
+        $this->password = $password;
     }
 
     public function getEmail(): string {
@@ -30,6 +32,10 @@ class User implements \JsonSerializable {
         return $this->firstName . ' ' . $this->lastName;
     }
 
+    public function getPassword(): ?string {
+        return $this->password;
+    }
+
     public function jsonSerialize(): array {
         return [
             'email' => $this->email,
@@ -38,11 +44,17 @@ class User implements \JsonSerializable {
         ];
     }
 
-    public static function fromDbData(array $data): User {
+    public static function fromDbData(array|null $data): ?User {
+       
+        if ($data == null) {
+            return null;
+        }
+
         return new User(
             $data['email'],
             $data['first_name'],
-            $data['last_name']
+            $data['last_name'],
+            $data['password']
         );
     }
 }

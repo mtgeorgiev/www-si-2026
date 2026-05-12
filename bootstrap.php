@@ -30,19 +30,25 @@ spl_autoload_register(function ($className) {
 set_exception_handler(function (Throwable $e) {
 
     if ($e instanceof \PDOException) {
-        echo "Database error";
+        echo json_encode(['success' => false, 'message' => 'Database error'], JSON_UNESCAPED_UNICODE);
         return;
     }
     if ($e instanceof \exceptions\UserFriendlyException) {
-        echo $e->getUserMessage();
+        echo json_encode(['success' => false, 'message' => $e->getUserMessage()], JSON_UNESCAPED_UNICODE);
         return;
     }
 
     if ($e instanceof \exceptions\MethodNotAllowedException) {
         http_response_code($e->getCode());
-        echo json_encode(['error' => $e->getMessage()]);
+        echo json_encode(['success' => false, 'message' => $e->getMessage()], JSON_UNESCAPED_UNICODE);
         return;
     }
 
-    echo "An error occurred";
+    if ($e instanceof \exceptions\UnauthorizedException) {
+        http_response_code($e->getCode());
+        echo json_encode(['success' => false, 'message' => $e->getMessage()], JSON_UNESCAPED_UNICODE);
+        return;
+    }
+
+    echo json_encode(['success' => false, 'message' => 'An error occurred'], JSON_UNESCAPED_UNICODE);
 });

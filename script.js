@@ -38,13 +38,13 @@ const login = event => {
             console.log(response);
             return response.json();
         })
-        //.then(response => response.json()) -> same thing
+        //.then(response => response.json()) -> same thing but way shorter
         .then(response => {
             if (response.success) {
                 let helloText = `Здравей, ${response.username}!`;
                 document.getElementsByTagName('misho')[0].textContent = helloText;
-                document.getElementById('logout-button').style.display = 'block';
-                document.getElementById('login-form').style.display = 'none';
+                document.querySelectorAll('.session-control.logged-in').forEach(el => el.style.display = 'block');
+                document.querySelectorAll('.session-control.not-logged-in').forEach(el => el.style.display = 'none');
             } else {
                 alert('Грешно потребителско име или парола!');
             }
@@ -63,17 +63,35 @@ const logout = () => {
     });
 }
 
-document.getElementById('login-form').addEventListener('submit', login);
+const register = event => {
+    event.preventDefault();
 
+    let userData = new FormData(event.target);
+
+    fetch('./user.php',{
+        method: 'POST',
+        body: userData
+    })
+        .then(r => r.json())
+        .then(r => {
+            console.log(r);
+        });
+}
+
+// register event listeners
+document.getElementById('login-form').addEventListener('submit', login);
 document.getElementById('logout-button').addEventListener('click', logout);
+document.getElementById('register-form').addEventListener('submit', register);
 
 fetch('./session.php')
     .then(response => response.json())
     .then(response => {
         if (response.logged_in) {
-            document.getElementById('logout-button').style.display = 'block';
+            document.querySelectorAll('.session-control.logged-in').forEach(el => el.style.display = 'block');
+            document.querySelectorAll('.session-control.not-logged-in').forEach(el => el.style.display = 'none');
         } else {
-            document.getElementById('login-form').style.display = 'block';
+            document.querySelectorAll('.session-control.logged-in').forEach(el => el.style.display = 'none');
+            document.querySelectorAll('.session-control.not-logged-in').forEach(el => el.style.display = 'block');
         }
     });
 
