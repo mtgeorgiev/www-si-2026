@@ -25,7 +25,7 @@ class UserController {
             return null;
         }
 
-        return self::getUserById($_SESSION['user_id']);
+        return self::getUserById(Session::getCurrentUserId());
     }
 
     public static function getAllUsers(): array {

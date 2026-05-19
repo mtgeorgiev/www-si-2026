@@ -37,7 +37,7 @@ switch ($_SERVER['REQUEST_METHOD']) {
             Session::storeUserInSession($userId);
 
             $response['success'] = true;
-            $response['username'] = $user->getFullName(); // TODO: get username from database
+            $response['username'] = $user->getFullName();
         }
         break;
     case 'DELETE': // log out

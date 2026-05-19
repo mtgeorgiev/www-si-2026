@@ -12,9 +12,11 @@ class Session {
         $_SESSION['user_id'] = $userId;
     }
 
+    public static function getCurrentUserId(): ?string {
+        return $_SESSION['user_id'] ?? null;
+    }
+
     public static function closeSession(): void {
         unset($_SESSION['user_id']);
     }
-
-
 }
