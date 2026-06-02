@@ -12,6 +12,19 @@ require_once "bootstrap.php";
 
 $response = [];
 
+$texts = [
+    'en' => [
+        'invalid_credentials' => "Invalid email or password.",
+        'logged_out' => "Logged out successfully."
+    ],
+    'bg' => [
+        'invalid_credentials' => "Невалиден имейл или парола.",
+        'logged_out' => "Успешно излязохте от системата."
+    ],
+];
+
+$userLanguage = $_SESSION['language'] ?? 'bg';
+
 switch ($_SERVER['REQUEST_METHOD']) {
     case 'GET': // check login status
 
@@ -27,11 +40,12 @@ switch ($_SERVER['REQUEST_METHOD']) {
         $selectStatement = $connection->prepare("SELECT * FROM users WHERE email = ?");
         $selectStatement->execute([$email]);
         $userData = $selectStatement->fetch();
-        $user = \models\User::fromDbData($userData);
+        $user = $userData? \models\User::fromDbData($userData) : null;
 
         if (!$user || !password_verify($password, $user->getPassword())) {
             $response['success'] = false;
-            $response['message'] = "Невалиден имейл или парола.";
+            $response['message'] = $texts[$userLanguage]['invalid_credentials'];
+            $response['message_code'] = 'invalid_credentials';
         } else {
             $userId = $userData['id'];
             Session::storeUserInSession($userId);
@@ -45,7 +59,7 @@ switch ($_SERVER['REQUEST_METHOD']) {
         Session::closeSession();
         session_destroy();
         $response['success'] = true;
-        
+        $response['message'] = $texts[$userLanguage]['logged_out'];
         break;
     default:
         throw new MethodNotAllowedException();

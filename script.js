@@ -21,6 +21,29 @@ linkContainer.appendChild(link);
 
 myElement.appendChild(linkContainer);
 
+
+
+let texts = {
+    'en': {
+        'link_to_abv': 'Link to ABV.BG',
+        'logout_button': 'Logout',
+        'invalid_credentials': 'Invalid email or password.',
+    },
+    'bg': {
+        'link_to_abv': 'Линк към АБВ.БГ',
+        'logout_button': 'Изход',
+        'invalid_credentials': 'Невалиден имейл или парола.',
+    }
+};
+
+let userLanguage = localStorage.getItem('language') || 'en';
+/*
+
+element.innerHTML += `<span><a href="http://abv.bg">${texts[userLanguage]['link_to_abv']}</a></span>`;
+
+document.getElementById('logout-button').textContent = texts[userLanguage]['logout_button'];
+*/
+
 // delete
 // myElement.removeChild(linkContainer);
 
@@ -60,7 +83,8 @@ const sessionControl = {
                     document.querySelectorAll('.session-control.logged-in').forEach(el => el.style.display = 'block');
                     document.querySelectorAll('.session-control.not-logged-in').forEach(el => el.style.display = 'none');
                 } else {
-                    alert('Грешно потребителско име или парола!');
+                    alert(texts[userLanguage][response.message_code]);
+                    // alert('Грешно потребителско име или парола!');
                 }
             });
     },
